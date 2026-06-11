@@ -1,20 +1,28 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+// App.js — Day 3
+
+import { useState } from "react";
+import { StatusBar } from "expo-status-bar";
+
+import WelcomeScreen from "./screens/WelcomeScreen";
+import ProfileScreen from "./screens/ProfileScreen";
 
 export default function App() {
+  const [currentScreen, setCurrentScreen] =
+    useState("welcome");
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <>
+      <StatusBar style="light" />
+
+      {currentScreen === "welcome" ? (
+        <WelcomeScreen
+          onGetStarted={() =>
+            setCurrentScreen("profile")
+          }
+        />
+      ) : (
+        <ProfileScreen />
+      )}
+    </>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
